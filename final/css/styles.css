@@ -1,0 +1,394 @@
+/* =========================================================
+   THE PHONE NUMBER OF BABEL — stylesheet
+   Mobile-first: the base styles are for a 400px phone.
+   The @media (min-width: 768px) block at the bottom
+   changes things for the 1200px laptop layout.
+   ========================================================= */
+
+
+/* ---------- 1. Design system (from wa14.html) ---------- */
+:root {
+    /* Color Palette - 5 Core Colors */
+    --color-primary: #0A0A0A;     /* Void Black - Main background */
+    --color-secondary: #1A1414;   /* Ash - Cards and surfaces */
+    --color-accent: #FF3B3B;      /* Ember Red - Headings, buttons, links */
+    --color-neutral: #FF8A80;     /* Infernal Glow - Hover states and subheadings */
+    --color-highlight: #F2EDE4;   /* Bone - Body text */
+
+    /* Derived Colors for Flexibility */
+    --color-background: var(--color-primary);
+    --color-text-dark: var(--color-highlight);
+    --color-text-light: var(--color-highlight);
+
+    /* Named aliases so the CSS below reads like the design brief */
+    --color-void-black: var(--color-primary);
+    --color-ash: var(--color-secondary);
+    --color-ember-red: var(--color-accent);
+    --color-infernal-glow: var(--color-neutral);
+    --color-bone: var(--color-highlight);
+    --color-bone-70: color-mix(in srgb, var(--color-bone) 70%, transparent); /* counter */
+    --color-bone-60: color-mix(in srgb, var(--color-bone) 60%, transparent); /* footer */
+
+    /* Typography */
+    --font-primary: 'Space Mono', 'Courier New', monospace; /* Body text */
+    --font-secondary: 'Oswald', Impact, sans-serif;          /* Headings */
+
+    /* Spacing System */
+    --spacing-xs: 0.5rem;   /* 8px */
+    --spacing-sm: 1rem;     /* 16px */
+    --spacing-md: 1.5rem;   /* 24px */
+    --spacing-lg: 2.5rem;   /* 40px */
+    --spacing-xl: 4rem;     /* 64px */
+
+    /* Border Radius */
+    --radius-sm: 0px;
+    --radius-md: 2px;
+    --radius-lg: 4px;
+
+    /* ----- Extra tokens this page needs (values from the brief) ----- */
+
+    /* Font sizes: phone values here, laptop values are swapped in the media query */
+    --text-logo: 16px;
+    --text-counter: 12px;
+    --text-question: 36px;
+    --text-digit: 24px;
+    --text-button: 18px;
+    --text-link: 16px;
+    --text-message: 14px;
+    --text-footer: 11px;
+    --tracking-logo: 0.06em;     /* letter-spacing on the logo */
+    --leading-question: 1.08;    /* line-height on the question */
+
+    /* Page layout */
+    --page-max: 1000px;          /* width of the centered content column */
+    --page-gutter: 16px;         /* side padding */
+    --page-top: 24px;            /* top padding */
+    --header-gap: 6px;           /* logo-to-counter gap (phone) */
+    --main-top: var(--spacing-md);   /* space between header and main */
+    --main-gap: var(--spacing-md);   /* space between items in main */
+
+    /* Digit boxes */
+    --digit-width: 30px;
+    --digit-height: 48px;
+    --digit-gap: 4px;            /* between boxes in a group */
+    --digit-group-gap: 12px;     /* between the 3 groups */
+    --digit-border: 2px;
+    --digit-ring-border: 3px;    /* Ember Red border on .is-ringed */
+    --digit-ring-glow: 3px;      /* Infernal Glow outer ring on .is-ringed */
+
+    /* Buttons */
+    --button-gap: 12px;
+    --button-pad-y: var(--spacing-sm);   /* 16px */
+    --button-pad-x: 36px;
+    --button-border: 2px;
+    --link-pad-y: 12px;
+    --link-pad-x: var(--spacing-xs);     /* 8px */
+    --tap-min: 48px;             /* minimum tap target height */
+    --focus-width: 2px;
+    --focus-offset: 3px;
+}
+
+
+/* ---------- 2. Reset & page base ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Hidden things must stay hidden, even if a class sets display */
+[hidden] {
+    display: none !important;
+}
+
+/* The body is a full-height column so the footer can sit at the bottom */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: var(--page-top) var(--page-gutter);
+    background-color: var(--color-background);
+    color: var(--color-text-light);
+    font-family: var(--font-primary);
+}
+
+/* Header, main and footer share one centered column */
+.site-header,
+.guess,
+.site-footer {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+}
+
+
+/* ---------- 3. Header ---------- */
+/* Phone: logo with the counter centered underneath */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--header-gap);
+    text-align: center;
+}
+
+.logo {
+    font-family: var(--font-secondary);
+    font-weight: 500;
+    font-size: var(--text-logo);
+    letter-spacing: var(--tracking-logo);
+    color: var(--color-bone);
+}
+
+.counter {
+    font-family: var(--font-primary);
+    font-size: var(--text-counter);
+    color: var(--color-bone-70);
+}
+
+
+/* ---------- 4. Main column ---------- */
+.guess {
+    display: flex;
+    flex-direction: column;
+    gap: var(--main-gap);
+    margin-top: var(--main-top);
+}
+
+
+/* ---------- 5. The question ---------- */
+/* max-width in "ch" makes it break into two lines: IS THIS YOUR / PHONE NUMBER? */
+.question {
+    max-width: 12ch;
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    font-size: var(--text-question);
+    line-height: var(--leading-question);
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-ember-red);
+}
+
+
+/* ---------- 6. Digit display ---------- */
+/* One row of 3 groups. nowrap keeps all 10 digits on one line, even on a phone. */
+.digit-display {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--digit-group-gap);
+}
+
+.digit-group {
+    display: flex;
+    gap: var(--digit-gap);
+}
+
+/* A single digit box */
+.digit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--digit-width);
+    height: var(--digit-height);
+    background-color: var(--color-ash);
+    border: var(--digit-border) solid var(--color-bone);
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: var(--text-digit);
+    color: var(--color-bone);
+}
+
+/* State: the digit currently being asked about (the JS adds this class) */
+.digit.is-ringed {
+    border: var(--digit-ring-border) solid var(--color-ember-red);
+    box-shadow: 0 0 0 var(--digit-ring-glow) var(--color-infernal-glow);
+}
+
+/* State: a digit the visitor confirmed (the JS adds this class) */
+.digit.is-locked {
+    background-color: var(--color-ember-red);
+    border-color: var(--color-ember-red);
+    color: var(--color-void-black);
+}
+
+
+/* ---------- 7. Buttons ---------- */
+/* Phone: buttons stack full width, Yes on top */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--button-gap);
+}
+
+/* Shared look for Yes / No / That's not my number */
+.btn {
+    min-height: var(--tap-min);
+    padding: var(--button-pad-y) var(--button-pad-x);
+    border: var(--button-border) solid var(--color-ember-red);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: var(--text-button);
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+/* Yes: filled */
+.btn-primary {
+    background-color: var(--color-ember-red);
+    color: var(--color-void-black);
+}
+
+/* No and "That's not my number": outline */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-ember-red);
+}
+
+/* Pressed state (phone and laptop) */
+.btn:active {
+    background-color: var(--color-infernal-glow);
+    border-color: var(--color-infernal-glow);
+    color: var(--color-void-black);
+}
+
+/* "try another way": looks like an underlined link */
+.btn-link {
+    align-self: center;           /* centered under the stacked buttons on phone */
+    min-height: var(--tap-min);
+    padding: var(--link-pad-y) var(--link-pad-x);
+    background: none;
+    border: none;
+    font-family: var(--font-primary);
+    font-weight: 400;
+    font-size: var(--text-link);
+    color: var(--color-ember-red);
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.btn-link:active {
+    color: var(--color-infernal-glow);
+}
+
+/* Keyboard focus: visible ring on every button */
+.btn:focus-visible,
+.btn-link:focus-visible {
+    outline: var(--focus-width) solid var(--color-infernal-glow);
+    outline-offset: var(--focus-offset);
+}
+
+
+/* ---------- 8. Message line ---------- */
+.message {
+    font-family: var(--font-primary);
+    font-size: var(--text-message);
+    color: var(--color-infernal-glow);
+    text-align: center;
+}
+
+
+/* ---------- 9. Footer ---------- */
+/* margin-top: auto pushes the footer to the bottom of the screen */
+.site-footer {
+    margin-top: auto;
+    padding-top: var(--spacing-lg);
+    font-family: var(--font-primary);
+    font-size: var(--text-footer);
+    color: var(--color-bone-60);
+    text-align: center;
+}
+
+
+/* =========================================================
+   10. LAPTOP (768px and up) — designed for 1200px
+   ========================================================= */
+@media (min-width: 768px) {
+
+    /* Swap in the laptop sizes */
+    :root {
+        --text-logo: 18px;
+        --text-counter: 14px;
+        --text-question: 64px;
+        --text-digit: 56px;
+        --text-message: 16px;
+
+        --page-gutter: 100px;    /* 1200px - 2 x 100px = the 1000px column */
+        --page-top: var(--spacing-lg);
+        --main-top: 72px;
+        --main-gap: 36px;
+
+        --digit-width: 72px;
+        --digit-height: 104px;
+        --digit-gap: var(--spacing-xs);       /* 8px */
+        --digit-group-gap: 32px;
+        --digit-ring-glow: 5px;
+
+        --button-gap: var(--spacing-sm);      /* 16px */
+    }
+
+    /* Header: one row, logo left, counter right */
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+    }
+
+    /* Buttons: one row, left aligned, vertically centered */
+    .actions {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .message,
+    .site-footer {
+        text-align: left;
+    }
+
+    /* Pressed state on laptop also shrinks the button */
+    .btn:active {
+        transform: scale(0.95);
+    }
+}
+
+/* Hover only on laptop-sized screens with a real mouse,
+   so touch screens don't get stuck in a hover state */
+@media (min-width: 768px) and (hover: hover) {
+    .btn:hover {
+        background-color: var(--color-infernal-glow);
+        border-color: var(--color-infernal-glow);
+        color: var(--color-void-black);
+        transform: scale(1.05);
+    }
+
+    /* Must come after :hover, or the hover scale would win while pressing */
+    .btn:active {
+        transform: scale(0.95);
+    }
+
+    .btn-link:hover {
+        color: var(--color-infernal-glow);
+    }
+}
+
+
+/* ---------- 11. Reduced motion ---------- */
+/* Visitors who ask for less motion get no scaling or animated transitions */
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn-link {
+        transition: none;
+    }
+
+    .btn:hover,
+    .btn:active {
+        transform: none;
+    }
+}

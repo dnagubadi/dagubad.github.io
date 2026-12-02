@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ===== Page setup ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Phone Number of Babel — Is this your phone number?</title>
+
+    <!-- Fonts: Oswald for headings, Space Mono for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Our one external stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- The guessing logic (provided, not edited here). "defer" runs it after the HTML loads. -->
+    <script src="js/babel.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== Header: logo text + attempt counter ===== -->
+    <header class="site-header">
+        <p class="logo">THE PHONE NUMBER OF BABEL</p>
+        <p class="counter">
+            ATTEMPTS <span id="attempts">000000</span> &middot; ODDS 1:10<sup>10</sup>
+        </p>
+    </header>
+
+    <!-- ===== Main: the question, the digits, the buttons and the reply ===== -->
+    <main class="guess">
+
+        <!-- The question. aria-live tells screen readers to announce it when the JS changes it. -->
+        <h1 id="question" class="question" aria-live="polite">Is this your phone number?</h1>
+
+        <!-- Digit display: 3 groups (3 · 3 · 4) holding exactly 10 .digit boxes, in order -->
+        <div class="digit-display" aria-label="Guessed phone number">
+            <div class="digit-group">
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+            </div>
+            <div class="digit-group">
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+            </div>
+            <div class="digit-group">
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+                <span class="digit">&ndash;</span>
+            </div>
+        </div>
+
+        <!-- Actions: the only things the visitor can do -->
+        <div class="actions">
+            <button type="button" id="btn-yes" class="btn btn-primary">Yes</button>
+            <button type="button" id="btn-no" class="btn btn-secondary">No</button>
+            <button type="button" id="btn-other" class="btn-link">try another way</button>
+            <!-- Hidden until the JS decides to show it -->
+            <button type="button" id="btn-restart" class="btn btn-secondary" hidden>That's not my number</button>
+        </div>
+
+        <!-- The snarky reply line, announced politely to screen readers -->
+        <p id="message" class="message" aria-live="polite"></p>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <p>Every ten-digit number lives here somewhere. Nothing you tap is stored.</p>
+    </footer>
+
+</body>
+</html>
