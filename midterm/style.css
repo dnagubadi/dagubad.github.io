@@ -1,41 +1,29 @@
-/* =========================================================
-   BTU Lab Redesign — shared stylesheet
-   Mobile-first: base styles are for phones, the media query
-   at the bottom adds the laptop layout.
-   ========================================================= */
-
-/* ---------- Design tokens (from the design system) ---------- */
 :root {
-    /* Color palette — 5 core colors */
-    --color-primary: #0B0B0B;     /* Rich Black - main background */
-    --color-secondary: #1C1C1C;   /* Charcoal - cards and surfaces */
-    --color-accent: #D4AF37;      /* Metallic Gold - headings, buttons, links */
-    --color-neutral: #F2E3B3;     /* Champagne - hover states and subheadings */
-    --color-highlight: #F8F5EC;   /* Ivory - body text */
+    --color-primary: #0B0B0B;
+    --color-secondary: #1C1C1C;
+    --color-accent: #D4AF37;
+    --color-neutral: #F2E3B3;
+    --color-highlight: #F8F5EC;
 
     --color-background: var(--color-primary);
     --color-text: var(--color-highlight);
 
-    /* Typography */
     --font-primary: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-secondary: 'Chakra Petch', 'IBM Plex Sans', sans-serif;
 
-    /* Spacing */
-    --spacing-xs: 0.5rem;   /* 8px */
-    --spacing-sm: 1rem;     /* 16px */
-    --spacing-md: 1.5rem;   /* 24px */
-    --spacing-lg: 2rem;     /* 32px */
-    --spacing-xl: 3rem;     /* 48px */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 32px;
+    --spacing-xl: 48px;
 
-    /* Border radius */
-    --radius-sm: 4px;   /* half-step, allowed in an 8px system */
+    --radius-sm: 4px;
     --radius-md: 8px;
     --radius-lg: 16px;
 
     --max-width: 1600px;
 }
 
-/* ---------- Reset & base ---------- */
 *,
 *::before,
 *::after {
@@ -56,42 +44,45 @@ img {
     width: 100%;
     height: auto;
     object-fit: cover;
-    background-color: var(--color-secondary); /* shows a box until the real image is added */
+    background-color: var(--color-secondary);
     border-radius: var(--radius-md);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
     font-family: var(--font-secondary);
     line-height: 1.2;
 }
 
 h1 {
-    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    font-size: 48px;
     font-weight: 700;
     color: var(--color-accent);
-    margin-bottom: var(--spacing-sm);
 }
 
 h2 {
-    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    font-size: 24px;
     font-weight: 600;
     color: var(--color-highlight);
-    margin-bottom: var(--spacing-sm);
 }
 
 h3 {
-    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    font-size: 20px;
     font-weight: 500;
     color: var(--color-neutral);
-    margin-bottom: var(--spacing-xs);
 }
 
 p {
-    margin-bottom: var(--spacing-sm);
     max-width: 65ch;
+    margin-bottom: var(--spacing-sm);
 }
 
-ul, ol {
+ul,
+ol {
     padding-left: var(--spacing-md);
 }
 
@@ -113,12 +104,15 @@ a:focus-visible,
     outline-offset: 4px;
 }
 
+address {
+    font-style: normal;
+}
+
 .small-text {
-    font-size: 0.75rem;
+    font-size: 12px;
     color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 
-/* ---------- Layout helpers ---------- */
 .container {
     width: 100%;
     max-width: var(--max-width);
@@ -133,7 +127,10 @@ main.container {
     padding-block: var(--spacing-lg) var(--spacing-xl);
 }
 
-/* ---------- Header & nav ---------- */
+main.container.compact {
+    gap: var(--spacing-md);
+}
+
 .site-header {
     background-color: var(--color-secondary);
     border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
@@ -141,17 +138,17 @@ main.container {
 
 .site-header .container {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: var(--spacing-sm);
     padding-block: var(--spacing-sm);
 }
 
 .logo {
     font-family: var(--font-secondary);
+    font-size: 20px;
     font-weight: 700;
-    font-size: 1.25rem;
     text-decoration: none;
 }
 
@@ -161,21 +158,21 @@ main.container {
 }
 
 .site-nav ul {
-    list-style: none;
-    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--spacing-xs);
+    padding: 0;
+    list-style: none;
 }
 
 .site-nav a {
     display: block;
     padding: var(--spacing-xs) var(--spacing-sm);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
     font-family: var(--font-secondary);
     font-weight: 600;
     text-decoration: none;
-    border: 2px solid transparent;
-    border-radius: var(--radius-sm);
 }
 
 .site-nav a:hover {
@@ -186,11 +183,10 @@ main.container {
     border-color: var(--color-accent);
 }
 
-/* ---------- Footer ---------- */
 .site-footer {
+    padding-block: var(--spacing-lg);
     background-color: var(--color-secondary);
     border-top: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
-    padding-block: var(--spacing-lg);
 }
 
 .site-footer .container {
@@ -203,22 +199,21 @@ main.container {
     margin-bottom: 0;
 }
 
-/* ---------- Reusable components ---------- */
 .card {
+    padding: var(--spacing-md);
     background-color: var(--color-secondary);
     border-radius: var(--radius-md);
-    padding: var(--spacing-md);
 }
 
 .button {
     display: inline-block;
     padding: var(--spacing-xs) var(--spacing-md);
     background-color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-sm);
     color: var(--color-primary);
     font-weight: 600;
     text-decoration: none;
-    border-radius: var(--radius-sm);
-    border: 2px solid var(--color-accent);
     transition: background-color 0.3s ease, transform 0.2s;
 }
 
@@ -244,16 +239,15 @@ main.container {
     gap: var(--spacing-sm);
 }
 
-/* Gold-outlined bar used for "Not a supply store" */
 .notice {
+    padding: var(--spacing-sm) var(--spacing-md);
     border: 2px solid var(--color-accent);
     border-radius: var(--radius-md);
-    padding: var(--spacing-sm) var(--spacing-md);
 }
 
 .notice h2 {
     margin-bottom: var(--spacing-xs);
-    font-size: 1.25rem;
+    font-size: 20px;
     color: var(--color-accent);
 }
 
@@ -261,39 +255,47 @@ main.container {
     margin-bottom: 0;
 }
 
-address {
-    font-style: normal;
+.img-banner {
+    aspect-ratio: 16 / 9;
 }
 
-/* Image aspect ratios */
-.img-banner   { aspect-ratio: 16 / 9; }
-.img-card     { aspect-ratio: 4 / 3; }
-.img-portrait { aspect-ratio: 1 / 1; }
+.img-card {
+    aspect-ratio: 4 / 3;
+}
 
-/* ---------- Hero (all pages) ----------
-   Mobile: text, then banner, then actions (stacked).
-   Laptop: text + actions on the left, banner on the right.
-   .hero-main wraps text + actions; on mobile it uses
-   display: contents so its children join the hero's flex
-   column and `order` can slot the banner between them. */
+.img-portrait {
+    aspect-ratio: 1 / 1;
+}
+
 .hero {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
 }
 
-.hero-main    { display: contents; }
-.hero-text    { order: 1; }
-.hero-banner  { order: 2; }
-.hero-actions { order: 3; }
+.hero-main {
+    display: contents;
+}
 
-/* =========================================================
-   HOME PAGE
-   ========================================================= */
+.hero-text {
+    order: 1;
+}
 
-/* Mobile: the calendar/social buttons move below the cards (per the sketch) */
-.home-layout .steps        { order: 3; }
-.home-layout .hero-actions { order: 4; }
+.hero-banner {
+    order: 2;
+}
+
+.hero-actions {
+    order: 3;
+}
+
+.home-layout .steps {
+    order: 3;
+}
+
+.home-layout .hero-actions {
+    order: 4;
+}
 
 .steps {
     display: flex;
@@ -301,7 +303,6 @@ address {
     gap: var(--spacing-sm);
 }
 
-/* Mobile: heading on the left, image on the right */
 .step-card {
     display: flex;
     align-items: center;
@@ -326,10 +327,6 @@ address {
     margin-bottom: 0;
 }
 
-/* =========================================================
-   TOOLS PAGE
-   ========================================================= */
-/* Tools hero: heading, label key and talent all share the same left edge */
 .label-key p {
     margin-bottom: var(--spacing-xs);
 }
@@ -338,7 +335,11 @@ address {
     margin-bottom: 0;
 }
 
-/* A thin gold rule separates it from the label key instead of a box */
+.tag-green {
+    color: #7BC67B;
+    font-weight: 600;
+}
+
 .talent {
     margin-top: var(--spacing-md);
     padding-top: var(--spacing-md);
@@ -349,16 +350,6 @@ address {
     margin-bottom: 0;
 }
 
-/* Tighter spacing between the hero, the Materials notice and the equipment list */
-main.container.compact {
-    gap: var(--spacing-md);
-}
-
-.tag-green {
-    color: #7BC67B; /* matches the physical green labels in the lab */
-    font-weight: 600;
-}
-
 .equipment-layout {
     display: flex;
     flex-direction: column;
@@ -366,15 +357,9 @@ main.container.compact {
 }
 
 .equipment-img {
-    display: none; /* not in the mobile sketch */
+    display: none;
 }
 
-/* =========================================================
-   MISCHIEF MAKERS PAGE
-   ========================================================= */
-
-/* Director card: name on top, skills/email left, photo right.
-   .staff-info dissolves on mobile so the name can wrap onto its own row. */
 .featured-staff {
     display: flex;
     flex-wrap: wrap;
@@ -382,20 +367,25 @@ main.container.compact {
     gap: var(--spacing-sm);
 }
 
-.featured-staff .staff-info    { display: contents; }
-.featured-staff .staff-name    { flex-basis: 100%; }
-/* Name, list and Email button all stack from the top */
+.featured-staff .staff-info {
+    display: contents;
+}
+
+.featured-staff .staff-name {
+    flex-basis: 100%;
+}
+
 .featured-staff .staff-details {
     flex: 1;
+    align-self: flex-start;
     min-width: 0;
     overflow-wrap: anywhere;
-    align-self: flex-start;
 }
 
 .featured-staff .staff-photo {
     flex: 0 0 50%;
+    align-self: flex-end;
     width: 50%;
-    align-self: flex-end; /* bottom of the photo lines up with the Email button */
 }
 
 .staff-grid {
@@ -404,22 +394,19 @@ main.container.compact {
     gap: var(--spacing-md);
 }
 
-/* Staff card: text on top, square photo filling the bottom.
-   The body stretches to fill the card so photos line up across a row. */
 .staff-card {
     display: flex;
     flex-direction: column;
-    container-type: inline-size; /* lets the photo size itself from the card's width (cqi) */
+    container-type: inline-size;
 }
 
 .staff-card .staff-body {
-    flex: 1;
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: var(--spacing-sm);
 }
 
-/* Long emails wrap instead of stretching the card */
 .staff-card .staff-body > div {
     min-width: 0;
     overflow-wrap: anywhere;
@@ -427,12 +414,11 @@ main.container.compact {
 
 .staff-card .staff-body img {
     width: 100%;
+    height: calc(100cqi - 100px);
+    margin-top: auto;
     aspect-ratio: auto;
-    height: calc(100cqi - 100px); /* 100px shorter than a square; object-fit crops the rest */
-    margin-top: auto; /* pushes the photo to the bottom of the card */
 }
 
-/* Skills split into two columns */
 .staff-card .skills {
     columns: 2;
     column-gap: var(--spacing-md);
@@ -443,18 +429,15 @@ main.container.compact {
 }
 
 .staff-role {
-    font-size: 0.875rem;
-    color: var(--color-neutral);
     margin-bottom: var(--spacing-xs);
+    font-size: 14px;
+    color: var(--color-neutral);
 }
 
 .skills {
     margin-bottom: var(--spacing-sm);
 }
 
-/* =========================================================
-   RULES PAGE
-   ========================================================= */
 .rules-layout {
     display: flex;
     flex-direction: column;
@@ -462,16 +445,15 @@ main.container.compact {
 }
 
 .how-to-be-cool {
+    padding: var(--spacing-md);
     border: 1px solid var(--color-neutral);
     border-radius: var(--radius-sm);
-    padding: var(--spacing-md);
 }
 
 .how-to-be-cool li {
     margin-bottom: var(--spacing-xs);
 }
 
-/* Mobile: policies above the image (per sketch) */
 .policies-panel {
     display: flex;
     flex-direction: column;
@@ -482,21 +464,24 @@ main.container.compact {
     margin-bottom: var(--spacing-sm);
 }
 
-/* =========================================================
-   LAPTOP / DESKTOP  (768px and up)
-   ========================================================= */
 @media (min-width: 768px) {
     .container {
         padding-inline: var(--spacing-xl);
     }
 
-    h1 { font-size: 4.5rem; }
-    h2 { font-size: 2rem; }
-    h3 { font-size: 1.5rem; }
+    h1 {
+        font-size: 72px;
+    }
 
-    /* Hero: text (+ buttons) left, banner right */
+    h2 {
+        font-size: 32px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
     .hero {
-        display: flex;
         flex-direction: row;
         align-items: flex-start;
     }
@@ -504,7 +489,7 @@ main.container.compact {
     .hero-main {
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-md); /* keeps the buttons right under the intro */
+        gap: var(--spacing-md);
     }
 
     .hero > .hero-text,
@@ -518,13 +503,11 @@ main.container.compact {
         min-width: 0;
     }
 
-    /* Home: four cards in a row under the hero */
     .home-layout {
         flex-wrap: wrap;
     }
 
     .steps {
-        display: flex;
         flex-direction: row;
         flex-basis: 100%;
         gap: var(--spacing-md);
@@ -542,9 +525,7 @@ main.container.compact {
         width: 100%;
     }
 
-    /* Tools */
     .equipment-layout {
-        display: flex;
         flex-direction: row;
     }
 
@@ -563,53 +544,51 @@ main.container.compact {
         min-width: 0;
     }
 
-    /* Mischief Makers: photo left, name + details right */
     .featured-staff {
-        display: flex;
         flex-wrap: nowrap;
-        align-items: stretch; /* text column matches the photo's height */
+        align-items: stretch;
         gap: var(--spacing-lg);
     }
 
     .featured-staff .staff-info {
         display: flex;
+        flex: 1;
         flex-direction: column;
         gap: var(--spacing-sm);
-        flex: 1;
     }
 
     .featured-staff .staff-photo {
-        order: -1;
         flex: 1;
+        order: -1;
         width: auto;
         min-width: 0;
-        align-self: flex-end; /* keeps the photo square instead of stretching */
     }
 
     .staff-grid {
-        display: flex;
         flex-direction: row;
         flex-wrap: wrap;
     }
 
-    /* Three per row: each card is a third of the row minus its share of the two gaps */
     .staff-card {
         flex: 0 0 calc((100% - 2 * var(--spacing-md)) / 3);
         min-width: 0;
     }
 
-    /* Rules */
     .rules-layout {
-        display: flex;
         flex-direction: row;
         align-items: flex-start;
         gap: var(--spacing-xl);
     }
 
-    .rules-layout > section { flex: 3; }
-    .rules-layout > aside   { flex: 2; }
+    .rules-layout > section {
+        flex: 3;
+    }
+
+    .rules-layout > aside {
+        flex: 2;
+    }
 
     .policies-panel img {
-        order: -1; /* image on top on laptop */
+        order: -1;
     }
 }
