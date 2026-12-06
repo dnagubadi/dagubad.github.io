@@ -557,11 +557,32 @@ main.container.compact {
         gap: var(--spacing-sm);
     }
 
+    .featured-staff .staff-name {
+        flex-basis: auto;
+    }
+
+    .featured-staff .skills {
+        columns: 2;
+        column-gap: var(--spacing-md);
+    }
+
+    .featured-staff .skills li {
+        break-inside: avoid;
+    }
+
     .featured-staff .staff-photo {
-        flex: 1;
+        position: relative;
+        flex: 0 0 320px;
         order: -1;
-        width: auto;
-        min-width: 0;
+        align-self: stretch;
+        width: 320px;
+    }
+
+    .featured-staff .staff-photo img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        aspect-ratio: auto;
     }
 
     .staff-grid {
