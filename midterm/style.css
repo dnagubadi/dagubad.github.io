@@ -327,6 +327,30 @@ main.container.compact {
     margin-bottom: 0;
 }
 
+.where {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.where-text h2 {
+    color: var(--color-accent);
+}
+
+.where-text address {
+    margin-bottom: 0;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.where-map {
+    display: flex;
+    width: 100%;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary);
+}
+
 .label-key p {
     margin-bottom: var(--spacing-xs);
 }
@@ -414,7 +438,7 @@ main.container.compact {
 
 .staff-card .staff-body img {
     width: 100%;
-    height: calc(100cqi - 100px);
+    height: 100cqi;
     margin-top: auto;
     aspect-ratio: auto;
 }
@@ -446,7 +470,7 @@ main.container.compact {
 
 .how-to-be-cool {
     padding: var(--spacing-md);
-    border: 1px solid var(--color-neutral);
+    /*border: 1px solid var(--color-neutral); */
     border-radius: var(--radius-sm);
 }
 
@@ -523,6 +547,23 @@ main.container.compact {
     .step-card img {
         flex: none;
         width: 100%;
+    }
+
+    .where {
+        flex-direction: row;
+        align-items: stretch;
+        gap: var(--spacing-xl);
+    }
+
+    .where-text {
+        flex: 1;
+    }
+
+    .where-map {
+        flex: 2;
+        min-width: 0;
+        height: 200px;
+        aspect-ratio: auto;
     }
 
     .equipment-layout {

@@ -1,0 +1,56 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+h1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -1px;
+  text-align: center;
+  color: #fff;       /* white on black: 21:1 */
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+}
+
+/* Pause control (WCAG 2.2.2: moving content can be paused) */
+#toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: bold;
+  color: #000;
+  background: #fff;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#toggle:focus-visible {
+  outline: 3px solid #ffd400;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  h1 {
+    top: 4.5rem;
+  }
+}

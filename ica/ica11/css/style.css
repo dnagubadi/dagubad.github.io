@@ -1,0 +1,68 @@
+/* ICA11: simple paperback look */
+
+body {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #1f1a17;            /* on page: 14.38:1 */
+  background: #f3ead3;
+}
+
+h1 {
+  color: #6f1010;            /* on page: 9.97:1 */
+  text-transform: uppercase;
+}
+
+.kicker,
+.intro {
+  color: #4a3f36;            /* on page: 8.52:1 */
+}
+
+.intro {
+  font-style: italic;
+}
+
+div,
+fieldset {
+  margin-bottom: 20px;
+}
+
+label,
+legend {
+  font-weight: bold;
+}
+
+input[type="text"] {
+  padding: 8px;
+  font-size: 18px;
+  border: 2px solid #1f1a17;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  background: #9e1b1b;       /* white on red: 8.0:1 */
+  border: 2px solid #1f1a17;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6f1010;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1a4f8b;
+  outline-offset: 2px;
+}
+
+.story {
+  padding: 20px;
+  background: #fffaf0;       /* ink on card: 16.57:1 */
+  border: 1px solid #1f1a17;
+}
