@@ -1,81 +1,94 @@
-const question = document.getElementById("question");
-const attempts = document.getElementById("attempts");
-const digits = document.querySelectorAll(".digit");
+const questionText = document.getElementById("question");
+const attemptCounter = document.getElementById("attempts");
+const digitBoxes = document.querySelectorAll(".digit");
 
-const yes = document.getElementById("btn-yes");
-const no = document.getElementById("btn-no");
-const other = document.getElementById("btn-other");
-const restart = document.getElementById("btn-restart");
+const yesButton = document.getElementById("btn-yes");
+const noButton = document.getElementById("btn-no");
+const anotherWayButton = document.getElementById("btn-other");
+const restartButton = document.getElementById("btn-restart");
 
-let mode = "full";
-let number = [];
-let cursor = 0;
-let count = 0;
+let gameMode = "genFullNumber";
+let guessedNumber = randomPhoneNumber();
+let numberIndex = 0;
+let attemptCount = 0;
 
 function randomDigit() {
   return Math.floor(Math.random() * 10);
 }
 
-function randomNumber() {
+function randomPhoneNumber() {
   return Array.from({ length: 10 }, randomDigit);
 }
 
+//read the page, see what state its in
 function render() {
-  attempts.textContent = String(count).padStart(6, "0");
+  attemptCounter.textContent = attemptCount;
 
-  digits.forEach(function (box, i) {
-    box.textContent = number[i] ?? "–";
-    box.classList.toggle("is-ringed", mode === "digit" && i === cursor);
-    box.classList.toggle("is-locked", mode === "found" || (mode === "digit" && i < cursor));
-  });
+  for (let i = 0; i < digitBoxes.length; i++) {
+    const digitBox = digitBoxes[i];
+    digitBox.textContent = guessedNumber[i] ?? "–";
+    digitBox.classList.remove("is-ringed");
 
-  yes.hidden = mode === "found";
-  no.hidden = mode === "found";
-  other.hidden = mode !== "full";
-  restart.hidden = mode !== "found";
+    if (gameMode === "found" || (gameMode === "genDigit" && i < numberIndex)) {
+      digitBox.classList.add("is-locked");
+    } else {
+      digitBox.classList.remove("is-locked");
+    }
+  }
 
-  if (mode === "full") {
-    question.textContent = "Is this your phone number?";
-  } else if (mode === "digit") {
-    const article = number[cursor] === 8 ? "an" : "a";
-    question.textContent = `Is digit ${cursor + 1} ${article} ${number[cursor]}?`;
+  if (gameMode === "genDigit") {
+    digitBoxes[numberIndex].classList.add("is-ringed");
+  }
+
+  yesButton.hidden = gameMode === "found";
+  noButton.hidden = gameMode === "found";
+  anotherWayButton.hidden = gameMode === "genDigit";
+  restartButton.hidden = gameMode !== "found";
+
+  if (gameMode === "genFullNumber") {
+    questionText.textContent = "Is this your phone number?";
+  } else if (gameMode === "genDigit") {
+    let currentDigit = guessedNumber[numberIndex];
+    let currentBox = numberIndex + 1;
+    questionText.textContent = "Is digit " + currentBox + " A " + guessedNumber[numberIndex];
   } else {
-    question.textContent = "We found you. We always do.";
+    questionText.textContent = "We found you. We always do.";
   }
 }
 
-yes.addEventListener("click", function () {
-  if (mode === "digit" && cursor < 9) {
-    cursor++;
-    number[cursor] = randomDigit();
+//on interaction
+
+yesButton.addEventListener("click", function () {
+  if (gameMode === "genDigit" && numberIndex < 9) {
+    numberIndex++;
+    guessedNumber[numberIndex] = randomDigit();
   } else {
-    mode = "found";
+    gameMode = "found";
   }
   render();
 });
 
-no.addEventListener("click", function () {
-  count++;
-  if (mode === "digit") {
-    number[cursor] = randomDigit();
+noButton.addEventListener("click", function () {
+  attemptCount++;
+  if (gameMode === "genDigit") {
+    guessedNumber[numberIndex] = randomDigit();
   } else {
-    number = randomNumber();
+    guessedNumber = randomPhoneNumber();
   }
   render();
 });
 
-other.addEventListener("click", function () {
-  mode = "digit";
-  cursor = 0;
-  number = [randomDigit()];
+anotherWayButton.addEventListener("click", function () {
+  gameMode = "genDigit";
+  numberIndex = 0;
+  guessedNumber = [randomDigit()];
   render();
 });
 
-restart.addEventListener("click", function () {
-  mode = "full";
-  number = randomNumber();
+restartButton.addEventListener("click", function () {
+  gameMode = "genFullNumber";
+  guessedNumber = randomPhoneNumber();
   render();
 });
 
-number = randomNumber();
 render();
