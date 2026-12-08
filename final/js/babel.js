@@ -1,3 +1,5 @@
+
+//intialize page and js variables
 const questionText = document.getElementById("question");
 const attemptCounter = document.getElementById("attempts");
 const digitBoxes = document.querySelectorAll(".digit");
@@ -20,7 +22,7 @@ function randomPhoneNumber() {
   return Array.from({ length: 10 }, randomDigit);
 }
 
-//read the page, see what state its in
+//read the page, and write based on what state its in
 function render() {
   attemptCounter.textContent = attemptCount;
 
@@ -57,7 +59,6 @@ function render() {
 }
 
 //on interaction
-
 yesButton.addEventListener("click", function () {
   if (gameMode === "genDigit" && numberIndex < 9) {
     numberIndex++;
